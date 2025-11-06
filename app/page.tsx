@@ -2,16 +2,17 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import RevolutionaryFlowerMenu from '@/components/RevolutionaryFlowerMenu'
-import BlueprintHub from '@/components/BlueprintHub'
+import CleanFlowerMenu from '@/components/CleanFlowerMenu'
+import ResponsiveBlueprint from '@/components/ResponsiveBlueprint'
 import HomePage from '@/components/HomePage'
 import ProjectsPage from '@/components/ProjectsPage'
 import SkillsPage from '@/components/SkillsPage'
 import ExperiencePage from '@/components/ExperiencePage'
 import ContactPage from '@/components/ContactPage'
 import NeuralGame from '@/components/NeuralGame'
-import LiquidCursor from '@/components/LiquidCursor'
+import UltimateCursor from '@/components/UltimateCursor'
 import PremiumBackground from '@/components/PremiumBackground'
+import TransformerTransition from '@/components/TransformerTransition'
 import SmoothScroll from '@/components/SmoothScroll'
 
 export default function Home() {
@@ -27,15 +28,17 @@ export default function Home() {
     setTimeout(() => {
       setCurrentPage(page)
       setIsTransitioning(false)
-    }, 1200)
+    }, 1800)
   }
 
   const handleBack = () => {
     setIsTransitioning(true)
+    setTransitionColor('from-amber-400 to-yellow-600')
+
     setTimeout(() => {
       setCurrentPage(null)
       setIsTransitioning(false)
-    }, 600)
+    }, 1000)
   }
 
   const handleBlueprintNavigate = (section: string) => {
@@ -54,37 +57,14 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <LiquidCursor />
+      <UltimateCursor />
       <PremiumBackground />
 
       <main className="relative min-h-screen text-white overflow-hidden">
-        {/* Liquid Transition Overlay */}
-        <AnimatePresence>
-          {isTransitioning && (
-            <>
-              {/* Multiple expanding circles for liquid effect */}
-              {[...Array(5)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ scale: 0, x: '-50%', y: '-50%' }}
-                  animate={{ scale: 10 }}
-                  exit={{ scale: 0 }}
-                  transition={{
-                    duration: 1.2,
-                    delay: i * 0.05,
-                    ease: [0.76, 0, 0.24, 1],
-                  }}
-                  className={`fixed left-1/2 top-1/2 w-32 h-32 rounded-full bg-gradient-to-br ${transitionColor} z-[100]`}
-                  style={{
-                    filter: `blur(${i * 10}px)`,
-                  }}
-                />
-              ))}
-            </>
-          )}
-        </AnimatePresence>
+        {/* TRANSFORMER-LEVEL TRANSITION */}
+        <TransformerTransition isActive={isTransitioning} color={transitionColor} />
 
-        {/* Flower Menu */}
+        {/* Clean Flower Menu */}
         <AnimatePresence>
           {!currentPage && !isTransitioning && !showBlueprint && (
             <motion.div
@@ -94,61 +74,79 @@ export default function Home() {
               transition={{ duration: 0.5 }}
               className="fixed inset-0 z-50"
             >
-              <RevolutionaryFlowerMenu
+              <CleanFlowerMenu
                 onNavigate={handleNavigate}
                 onShowBlueprint={() => setShowBlueprint(true)}
               />
 
-              {/* Welcome Text */}
+              {/* Welcome Text - CLEAN & READABLE */}
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-                className="absolute bottom-32 left-0 right-0 text-center pointer-events-none"
+                transition={{ delay: 1, duration: 0.8 }}
+                className="absolute bottom-24 left-0 right-0 text-center pointer-events-none px-4"
               >
                 <motion.h1
-                  className="text-5xl md:text-7xl font-display font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600"
-                  animate={{
-                    backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+                  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black mb-4"
+                  style={{
+                    textShadow: '0 0 40px rgba(251, 191, 36, 0.8), 0 0 80px rgba(251, 191, 36, 0.4)',
                   }}
-                  transition={{ duration: 5, repeat: Infinity }}
-                  style={{ backgroundSize: '200% auto' }}
+                  animate={{
+                    textShadow: [
+                      '0 0 40px rgba(251, 191, 36, 0.8), 0 0 80px rgba(251, 191, 36, 0.4)',
+                      '0 0 60px rgba(251, 191, 36, 1), 0 0 120px rgba(251, 191, 36, 0.6)',
+                      '0 0 40px rgba(251, 191, 36, 0.8), 0 0 80px rgba(251, 191, 36, 0.4)',
+                    ],
+                  }}
+                  transition={{ duration: 3, repeat: Infinity }}
                 >
-                  The Neural Architect
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600">
+                    THE NEURAL ARCHITECT
+                  </span>
                 </motion.h1>
-                <p className="text-xl md:text-2xl text-gray-300 mb-4">
+
+                <p className="text-xl sm:text-2xl md:text-3xl text-white mb-4 font-bold drop-shadow-[0_2px_20px_rgba(0,0,0,0.9)]">
                   Data Science & AI Engineering Portfolio
                 </p>
+
                 <motion.p
-                  className="text-base text-gray-400"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity }}
+                  className="text-base sm:text-lg text-gray-200 font-semibold drop-shadow-[0_2px_15px_rgba(0,0,0,0.9)]"
+                  animate={{ opacity: [0.6, 1, 0.6] }}
+                  transition={{ duration: 2.5, repeat: Infinity }}
                 >
-                  Click any petal to explore • Center for blueprint
+                  Click any petal to explore • Center for blueprint • Right for game
                 </motion.p>
               </motion.div>
 
-              {/* Floating skill tags */}
-              <div className="absolute inset-0 pointer-events-none">
-                {['PyTorch', 'TensorFlow', 'OpenCV', 'BERT', 'Neural Networks'].map((skill, i) => (
+              {/* Floating Tech Tags - CLEAN */}
+              <div className="absolute inset-0 pointer-events-none px-4">
+                {[
+                  { text: 'PyTorch', left: '10%', top: '25%' },
+                  { text: 'TensorFlow', left: '85%', top: '30%' },
+                  { text: 'OpenCV', left: '15%', top: '70%' },
+                  { text: 'BERT', left: '80%', top: '65%' },
+                  { text: 'Neural Networks', left: '50%', top: '10%' },
+                ].map((tag, i) => (
                   <motion.div
-                    key={skill}
-                    className="absolute px-4 py-2 glass-effect rounded-full text-sm font-semibold"
+                    key={tag.text}
+                    className="absolute px-4 py-2 glass-effect rounded-full text-sm font-bold border-2 border-white/20"
                     style={{
-                      left: `${20 + i * 15}%`,
-                      top: `${30 + (i % 2) * 40}%`,
+                      left: tag.left,
+                      top: tag.top,
+                      textShadow: '0 2px 10px rgba(0, 0, 0, 0.9)',
                     }}
                     animate={{
-                      y: [0, -20, 0],
-                      opacity: [0.6, 1, 0.6],
+                      y: [0, -25, 0],
+                      opacity: [0.7, 1, 0.7],
                     }}
                     transition={{
-                      duration: 3 + i,
+                      duration: 4 + i,
                       repeat: Infinity,
                       delay: i * 0.5,
+                      ease: 'easeInOut',
                     }}
                   >
-                    {skill}
+                    {tag.text}
                   </motion.div>
                 ))}
               </div>
@@ -156,26 +154,50 @@ export default function Home() {
           )}
         </AnimatePresence>
 
-        {/* Blueprint Hub */}
+        {/* Responsive Blueprint Hub */}
         <AnimatePresence>
           {showBlueprint && (
-            <BlueprintHub
+            <ResponsiveBlueprint
               onClose={() => setShowBlueprint(false)}
               onNavigate={handleBlueprintNavigate}
             />
           )}
         </AnimatePresence>
 
-        {/* Page Content */}
+        {/* Page Content with 3D Transforms */}
         <AnimatePresence mode="wait">
           {currentPage && !isTransitioning && (
             <motion.div
               key={currentPage}
-              initial={{ opacity: 0, scale: 0.95, rotateX: -10 }}
-              animate={{ opacity: 1, scale: 1, rotateX: 0 }}
-              exit={{ opacity: 0, scale: 0.95, rotateX: 10 }}
-              transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-              style={{ perspective: '2000px' }}
+              initial={{
+                opacity: 0,
+                scale: 0.8,
+                rotateX: -30,
+                rotateY: 30,
+                z: -500,
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                rotateX: 0,
+                rotateY: 0,
+                z: 0,
+              }}
+              exit={{
+                opacity: 0,
+                scale: 0.8,
+                rotateX: 30,
+                rotateY: -30,
+                z: -500,
+              }}
+              transition={{
+                duration: 0.8,
+                ease: [0.76, 0, 0.24, 1],
+              }}
+              style={{
+                perspective: '3000px',
+                transformStyle: 'preserve-3d',
+              }}
             >
               {currentPage === 'home' && <HomePage onBack={handleBack} />}
               {currentPage === 'projects' && <ProjectsPage onBack={handleBack} />}
@@ -188,23 +210,6 @@ export default function Home() {
           )}
         </AnimatePresence>
 
-        {/* Loading indicator */}
-        {isTransitioning && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 glass-effect px-6 py-3 rounded-full z-[110]"
-          >
-            <div className="flex items-center gap-3">
-              <motion.div
-                className="w-3 h-3 rounded-full bg-amber-400"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              />
-              <span className="text-sm font-semibold">Entering Neural Pathway...</span>
-            </div>
-          </motion.div>
-        )}
       </main>
     </SmoothScroll>
   )
